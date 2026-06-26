@@ -14,6 +14,12 @@
 - Профиль со статусом тарифа
 - Сквозная обработка ошибок: error boundary, 404, toast — никаких белых экранов
 
+## Ссылки
+
+- 🌐 **Живой проект:** https://mail-genairator.vercel.app
+- 📄 **AI Development Report:** [AI_REPORT.md](./AI_REPORT.md)
+- 🗒️ **Журнал ключевых промптов:** [ESSENTIAL_PROMPTS.md](./ESSENTIAL_PROMPTS.md)
+
 ## Стек
 
 | Слой         | Технология                                              |

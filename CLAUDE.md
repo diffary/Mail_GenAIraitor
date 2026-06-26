@@ -130,6 +130,7 @@ npm start          # запуск production-сборки
 - [x] Pricing + Upgrade flow (Free/Pro, модал «оформление Pro», апгрейд → user_metadata.plan)
 - [x] Profile (минимальный: email + бейдж тарифа Free/Pro + выход)
 - [x] Error handling: error.tsx + global-error.tsx + not-found.tsx, Toaster + toast на ошибках, никаких белых экранов
-- [~] README готов; осталось AI_REPORT (AI Development Report)
+- [x] README + AI_REPORT (AI Development Report) готовы
+- [~] GitHub: remote https://github.com/diffary/Mail_GenAIraitor.git подключён, ветка main; push после gh auth login
 - [x] Бонус: Vitest-тесты слоя генерации (10 тестов) + GitHub Actions CI (lint/typecheck/test/build)
 - [x] Деплой на Vercel: https://mail-genairator.vercel.app (env: Supabase + Gemini; /api/generate под auth-guard)
