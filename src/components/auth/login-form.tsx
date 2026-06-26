@@ -44,7 +44,11 @@ export function LoginForm() {
         </p>
       ) : null}
 
-      <Button type="submit" disabled={isPending} className="w-full">
+      <Button
+        type="submit"
+        disabled={isPending}
+        className="w-full rounded-full bg-brand-gradient text-white shadow-brand"
+      >
         {isPending ? "Входим…" : "Войти"}
       </Button>
 

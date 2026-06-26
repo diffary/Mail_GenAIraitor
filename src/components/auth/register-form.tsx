@@ -45,7 +45,11 @@ export function RegisterForm() {
         </p>
       ) : null}
 
-      <Button type="submit" disabled={isPending} className="w-full">
+      <Button
+        type="submit"
+        disabled={isPending}
+        className="w-full rounded-full bg-brand-gradient text-white shadow-brand"
+      >
         {isPending ? "Создаём аккаунт…" : "Зарегистрироваться"}
       </Button>
 

@@ -29,7 +29,7 @@ export default async function DashboardPage() {
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-semibold tracking-tight">Личный кабинет</h1>
             {plan === "pro" ? (
-              <Badge>Pro</Badge>
+              <Badge className="border-transparent bg-brand-gradient text-white">Pro</Badge>
             ) : (
               <Badge variant="secondary">Free</Badge>
             )}

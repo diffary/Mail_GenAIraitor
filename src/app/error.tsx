@@ -30,8 +30,13 @@ export default function Error({
         </p>
       </div>
       <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-        <Button onClick={reset}>Попробовать снова</Button>
-        <Button variant="outline" render={<Link href="/" />}>
+        <Button
+          onClick={reset}
+          className="rounded-full bg-brand-gradient text-white shadow-brand"
+        >
+          Попробовать снова
+        </Button>
+        <Button variant="outline" render={<Link href="/" />} className="rounded-full">
           На главную
         </Button>
       </div>

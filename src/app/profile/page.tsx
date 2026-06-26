@@ -42,7 +42,7 @@ export default async function ProfilePage() {
             <div className="flex items-center justify-between gap-4">
               <span className="text-muted-foreground">Тариф</span>
               {plan === "pro" ? (
-                <Badge>Pro</Badge>
+                <Badge className="border-transparent bg-brand-gradient text-white">Pro</Badge>
               ) : (
                 <Badge variant="secondary">Free</Badge>
               )}
