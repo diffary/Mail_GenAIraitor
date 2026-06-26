@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { RateLimitError, generateEmail, mockProvider } from "@/lib/ai";
+import { createClient } from "@/lib/supabase/server";
 import { generateEmailSchema } from "@/lib/validations/generate";
 
 /**
@@ -24,7 +25,16 @@ export async function POST(request: Request) {
     );
   }
 
-  // 2. Валидация входа.
+  // 2. Авторизация: эндпоинт доступен только вошедшим (защита ключа Gemini).
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json({ error: "Требуется авторизация." }, { status: 401 });
+  }
+
+  // 3. Валидация входа.
   const parsed = generateEmailSchema.safeParse(body);
   if (!parsed.success) {
     return NextResponse.json(
@@ -33,7 +43,7 @@ export async function POST(request: Request) {
     );
   }
 
-  // 3. Генерация с явной обработкой ошибок.
+  // 4. Генерация с явной обработкой ошибок.
   try {
     const result = await generateEmail(parsed.data);
     return NextResponse.json(result, { status: 200 });

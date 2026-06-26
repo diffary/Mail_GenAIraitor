@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dialog";
 import { upgradeToPro } from "@/lib/billing/actions";
 import { PRO_PLAN } from "@/lib/billing/plans";
+import { cn } from "@/lib/utils";
 
 type Step = "confirm" | "processing" | "success" | "error";
 
@@ -57,7 +58,10 @@ export function UpgradeDialog({ className }: { className?: string }) {
 
   return (
     <>
-      <Button className={className} onClick={() => setOpen(true)}>
+      <Button
+        className={cn("rounded-full bg-brand-gradient text-white", className)}
+        onClick={() => setOpen(true)}
+      >
         <Sparkles />
         Оформить Pro
       </Button>

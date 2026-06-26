@@ -39,8 +39,8 @@ export function HowItWorks() {
       <div className="mt-12 grid gap-8 sm:grid-cols-3">
         {steps.map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex flex-col items-center gap-3 text-center">
-            <div className="flex size-11 items-center justify-center rounded-lg border bg-muted/40">
-              <Icon className="size-5" aria-hidden />
+            <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-gradient text-white shadow-brand">
+              <Icon className="size-6" aria-hidden />
             </div>
             <h3 className="font-medium">{title}</h3>
             <p className="text-sm text-muted-foreground">{text}</p>

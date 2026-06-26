@@ -208,4 +208,15 @@ install → lint → typecheck → test → build. Локально весь п�
 guest → Войти/Начать (Профиль=0); /login,/register authed → 307 /dashboard; /dashboard,
 /profile guest → 307 /login. Build/tsc/lint/test чисто.
 
+## 18. Деплой на Vercel (+ auth-guard)
+
+> Хочу это деплоить и получить публичный URL. [+ выбрал Gemini на проде]
+
+→ Перед публичным деплоем добавлен guard авторизации на `POST /api/generate` (401 без
+сессии — защита ключа Gemini). Закоммичены все изменения. Через Vercel CLI (`npx vercel`):
+залогинился (diffary), создан проект `mail-genairator`, прописаны 5 env-переменных в
+production (Supabase URL/key, AI_PROVIDER=gemini, GEMINI_API_KEY, GEMINI_MODEL), деплой
+`vercel --prod`. Живой URL: **https://mail-genairator.vercel.app**. Smoke-тест прода:
+/, /pricing, /login → 200; /dashboard гость → 307 /login; /api/generate без auth → 401.
+
 <!-- Новые записи добавлять ниже -->

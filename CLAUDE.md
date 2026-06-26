@@ -132,4 +132,4 @@ npm start          # запуск production-сборки
 - [x] Error handling: error.tsx + global-error.tsx + not-found.tsx, Toaster + toast на ошибках, никаких белых экранов
 - [~] README готов; осталось AI_REPORT (AI Development Report)
 - [x] Бонус: Vitest-тесты слоя генерации (10 тестов) + GitHub Actions CI (lint/typecheck/test/build)
-- [ ] Деплой на Vercel, рабочий URL
+- [x] Деплой на Vercel: https://mail-genairator.vercel.app (env: Supabase + Gemini; /api/generate под auth-guard)

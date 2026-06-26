@@ -23,7 +23,11 @@ export function SiteHeader({ isAuthed = false }: { isAuthed?: boolean }) {
               <Button render={<Link href="/profile" />} variant="ghost" size="sm">
                 Профиль
               </Button>
-              <Button render={<Link href="/dashboard" />} size="sm">
+              <Button
+                render={<Link href="/dashboard" />}
+                size="sm"
+                className="rounded-full bg-brand-gradient text-white"
+              >
                 Кабинет
               </Button>
             </>
@@ -32,7 +36,11 @@ export function SiteHeader({ isAuthed = false }: { isAuthed?: boolean }) {
               <Button render={<Link href="/login" />} variant="ghost" size="sm">
                 Войти
               </Button>
-              <Button render={<Link href="/signup" />} size="sm">
+              <Button
+                render={<Link href="/signup" />}
+                size="sm"
+                className="rounded-full bg-brand-gradient text-white"
+              >
                 Начать
               </Button>
             </>

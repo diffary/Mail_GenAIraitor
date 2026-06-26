@@ -46,8 +46,8 @@ export function PricingPlans({
           <Card
             key={plan.id}
             className={cn(
-              "flex flex-col",
-              plan.highlighted && "border-foreground/20 shadow-md",
+              "flex flex-col rounded-2xl",
+              plan.highlighted && "border-2 border-primary shadow-brand",
             )}
           >
             <CardHeader>
@@ -56,7 +56,9 @@ export function PricingPlans({
                 {isCurrent ? (
                   <Badge variant="secondary">Ваш план</Badge>
                 ) : plan.highlighted ? (
-                  <Badge>Популярный</Badge>
+                  <Badge className="border-transparent bg-brand-gradient text-white">
+                    Популярный
+                  </Badge>
                 ) : null}
               </div>
               <CardDescription>{plan.description}</CardDescription>

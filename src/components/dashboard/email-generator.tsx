@@ -173,7 +173,11 @@ export function EmailGenerator() {
               </div>
             </div>
 
-            <Button type="submit" disabled={isLoading} className="w-full">
+            <Button
+              type="submit"
+              disabled={isLoading}
+              className="w-full rounded-full bg-brand-gradient text-white shadow-brand"
+            >
               {isLoading ? (
                 <>
                   <Loader2 className="animate-spin" />
