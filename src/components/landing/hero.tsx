@@ -25,7 +25,7 @@ export function Hero({ isAuthed = false }: { isAuthed?: boolean }) {
             <Button
               render={<Link href="/dashboard" />}
               size="lg"
-              className="h-12 rounded-full bg-brand-gradient px-8 text-base text-white shadow-brand transition-transform hover:scale-[1.03]"
+              className="h-12 rounded-full bg-brand-gradient px-8 text-base text-white shadow-brand transition-opacity hover:opacity-90"
             >
               Открыть кабинет
             </Button>
@@ -34,7 +34,7 @@ export function Hero({ isAuthed = false }: { isAuthed?: boolean }) {
               <Button
                 render={<Link href="/signup" />}
                 size="lg"
-                className="h-12 rounded-full bg-brand-gradient px-8 text-base text-white shadow-brand transition-transform hover:scale-[1.03]"
+                className="h-12 rounded-full bg-brand-gradient px-8 text-base text-white shadow-brand transition-opacity hover:opacity-90"
               >
                 Начать бесплатно
               </Button>

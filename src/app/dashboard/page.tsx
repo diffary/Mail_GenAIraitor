@@ -1,10 +1,8 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 
 import { EmailGenerator } from "@/components/dashboard/email-generator";
-import { LogoutButton } from "@/components/shared/logout-button";
+import { SiteHeader } from "@/components/landing/site-header";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { LOGIN_ROUTE } from "@/lib/auth/routes";
 import { getUserPlan } from "@/lib/billing/plan";
 import { createClient } from "@/lib/supabase/server";
@@ -15,7 +13,6 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  // Защита уровня страницы (middleware тоже редиректит — это второй рубеж).
   if (!user) {
     redirect(LOGIN_ROUTE);
   }
@@ -23,11 +20,12 @@ export default async function DashboardPage() {
   const plan = getUserPlan(user.user_metadata);
 
   return (
-    <div className="mx-auto flex min-h-svh max-w-6xl flex-col gap-6 px-4 py-10">
-      <header className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-semibold tracking-tight">Личный кабинет</h1>
+    <div className="flex min-h-svh flex-col">
+      <SiteHeader isAuthed />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10">
+        <div className="mb-8 flex flex-col gap-1">
+          <div className="flex items-center gap-3">
+            <h1 className="text-3xl font-bold tracking-tight">Личный кабинет</h1>
             {plan === "pro" ? (
               <Badge className="border-transparent bg-brand-gradient text-white">Pro</Badge>
             ) : (
@@ -36,18 +34,9 @@ export default async function DashboardPage() {
           </div>
           <p className="text-sm text-muted-foreground">{user.email}</p>
         </div>
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="sm" render={<Link href="/pricing" />}>
-            Тарифы
-          </Button>
-          <Button variant="ghost" size="sm" render={<Link href="/profile" />}>
-            Профиль
-          </Button>
-          <LogoutButton />
-        </div>
-      </header>
 
-      <EmailGenerator />
+        <EmailGenerator />
+      </main>
     </div>
   );
 }

@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 function SubmitButton({ className }: { className?: string }) {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" variant="outline" disabled={pending} className={className}>
+    <Button type="submit" variant="outline" size="sm" disabled={pending} className={className}>
       {pending ? "Выходим…" : "Выйти"}
     </Button>
   );

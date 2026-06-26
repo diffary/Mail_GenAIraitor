@@ -219,4 +219,19 @@ production (Supabase URL/key, AI_PROVIDER=gemini, GEMINI_API_KEY, GEMINI_MODEL),
 `vercel --prod`. Живой URL: **https://mail-genairator.vercel.app**. Smoke-тест прода:
 /, /pricing, /login → 200; /dashboard гость → 307 /login; /api/generate без auth → 401.
 
+## 19. Полный редизайн (bold/vibrant)
+
+> Можем полностью редизайнуть сайт? [Bold/vibrant, весь сайт, сначала Figma] → Figma
+> уперлась в лимит Starter → делаем в коде. Далее: «доделай весь UI в стиле».
+
+→ Направление одобрено по Figma-герою (Space Grotesk заменён на Manrope — кириллица).
+Тема в `globals.css`: violet primary (oklch), крупные скругления (radius 0.9rem),
+бренд-утилиты (`bg-brand-gradient`, `text-brand-gradient`, `shadow-brand`, `bg-brand-soft`),
+заголовки h1–h3 → Manrope, текст → Inter (cyrillic). Раскатано на: лендинг (герой с
+градиентным заголовком, финальный CTA-блок, градиентные иконки шагов), общий градиентный
+`<Logo>`, auth (brand-soft фон + градиентные кнопки), pricing (Pro: обводка+тень+градиент-
+бейдж/кнопка), кабинет (Generate + Pro-бейдж), профиль, фирменные 404 и error. Деплой на
+Vercel. Фикс: textarea темы — убран `field-sizing-content` (прыгала ширина) + стабильная
+min-height.
+
 <!-- Новые записи добавлять ниже -->
