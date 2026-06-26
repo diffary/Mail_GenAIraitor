@@ -124,7 +124,7 @@ export function EmailGenerator() {
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="Напр.: запрос коммерческого предложения у поставщика"
-                rows={3}
+                className="min-h-28"
                 required
                 minLength={3}
                 maxLength={500}
